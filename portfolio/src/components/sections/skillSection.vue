@@ -1,55 +1,70 @@
 <template>
-    <section class="min-h-screen flex flex-col justify-center items-start p-6 md:p-12 bg-white gap-6">
-        <div class="reveal">
-            <h3 class="text-indigo-600 uppercase tracking-widest text-sm mb-2">Ma stack</h3>
-            <p class="mb-4">
-                Je suis de base spécialisé sur :
+  <section class="min-h-screen flex flex-col justify-center items-start px-8 md:px-24 py-24 bg-white relative overflow-hidden">
+
+    <!-- Background texture subtile -->
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.018)_1px,transparent_1px)] bg-[size:80px_80px] pointer-events-none"></div>
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(234,179,8,0.05),transparent_70%)] pointer-events-none"></div>
+
+    <div class="max-w-5xl z-10 w-full gap-4">
+
+      <!-- Label section -->
+      <div class="reveal mb-16">
+        <p class="text-yellow-600/70 font-mono text-xs tracking-[0.35em] uppercase mb-6">— Ma stack</p>
+        <h2 class="font-black text-5xl md:text-6xl text-zinc-900 leading-[0.95] tracking-tight max-w-xl">
+          Les outils<br/>
+          <span class="text-yellow-500">qui me définissent.</span>
+        </h2>
+      </div>
+
+      <!-- Stack cards — layout asymétrique -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6 mb-20" style="transition-delay: 0.15s">
+
+        <!-- Vue.js card -->
+        <div class="stack-card group relative border border-zinc-100 rounded-2xl p-8 hover:border-yellow-300 transition-all duration-500 hover:shadow-[0_8px_40px_rgba(234,179,8,0.1)] overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-yellow-50/0 to-yellow-50/0 group-hover:from-yellow-50/60 group-hover:to-transparent transition-all duration-500 rounded-2xl"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-6">
+              <span class="tech-badge">Frontend</span>
+              <span class="text-zinc-200 font-black text-6xl leading-none select-none group-hover:text-yellow-100 transition-colors duration-500">01</span>
+            </div>
+            <h3 class="font-black text-3xl text-zinc-900 mb-3 group-hover:text-yellow-500 transition-colors duration-300">Vue.js</h3>
+            <p class="text-zinc-500 text-sm leading-relaxed">
+              Framework JavaScript pour construire des interfaces réactives de façon organisée et sereine. Mon outil de prédilection côté front.
             </p>
-            <ul>
-                <li class="stack-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-indigo-500">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                    </svg>
-                    <span>Vue.js</span>
-                </li>
-                <li class="stack-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-indigo-500">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                    </svg>
-                    <span>Django</span>
-                </li>
-            </ul>
+            <div class="mt-6 flex items-center gap-2 text-yellow-500 text-xs font-mono tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="inline-block w-8 h-px bg-yellow-400"></span>
+              Maîtrisé
+            </div>
+          </div>
         </div>
 
-        <div class="reveal">
-            <span class="text-gradient font-bold text-2xl text-gradient-style">Vue.js</span>
-            <p>
-                Vue.js est un framework javascript qu i permet de construire des applications
-                coté front de façon très sereine et surtout de façon organisée.
+        <!-- Django card -->
+        <div class="stack-card group relative border border-zinc-100 rounded-2xl p-8 md:mt-12 hover:border-yellow-300 transition-all duration-500 hover:shadow-[0_8px_40px_rgba(234,179,8,0.1)] overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-br from-yellow-50/0 to-yellow-50/0 group-hover:from-yellow-50/60 group-hover:to-transparent transition-all duration-500 rounded-2xl"></div>
+          <div class="relative z-10">
+            <div class="flex items-start justify-between mb-6">
+              <span class="tech-badge">Backend</span>
+              <span class="text-zinc-200 font-black text-6xl leading-none select-none group-hover:text-yellow-100 transition-colors duration-500">02</span>
+            </div>
+            <h3 class="font-black text-3xl text-zinc-900 mb-3 group-hover:text-yellow-500 transition-colors duration-300">Django</h3>
+            <p class="text-zinc-500 text-sm leading-relaxed">
+              Framework Python basé sur l'architecture MVT. Robuste, structuré, pensé pour aller vite sans sacrifier la rigueur.
             </p>
+            <div class="mt-6 flex items-center gap-2 text-yellow-500 text-xs font-mono tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="inline-block w-8 h-px bg-yellow-400"></span>
+              Maîtrisé
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="reveal">
-            <span class="text-gradient font-bold text-2xl text-gradient-style">
-                Django
-            </span>
-            <p>
-                Django est un framework python qui se base sur l'architecture MVT
-                (Model Vue Template).
-            </p>
-        </div>
+      <!-- CTA -->
+      <div class="reveal" style="transition-delay: 0.6s">
+        <moreButton />
+      </div>
 
-        <div class="reveal">
-            <h3>Licence III</h3>
-            <p>
-                L'année où l'amour du code est né. On a fait <strong>STATA</strong> en classe.
-                J'ai très vite accroché et recommencé à me former sur du code
-                jusqu'aujourd'hui où je suis développeur web full stack.
-            </p>
-        </div>
-        
-        <moreButton class="reveal" />
-    </section>
+    </div>
+  </section>
 </template>
 
 <script setup>
@@ -57,46 +72,20 @@ import { onMounted } from 'vue';
 import moreButton from '../buttons/moreButton.vue';
 
 onMounted(() => {
-  const observerOptions = { threshold: 0.15 };
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-visible');
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('reveal-visible')),
+    { threshold: 0.15 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 });
 </script>
 
 <style scoped>
-/* Dégradé réutilisable */
-.text-gradient-style {
-  background: linear-gradient(to right, #2563eb, #7c3aed);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: inline-block;
-}
-
-h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-
-p {
-    color: #4b5563;
-    line-height: 1.6;
-    font-size: 1.25rem;
-    max-width: 800px;
-}
-
-/* Animations au Scroll */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s ease-out;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.17, 0.55, 0.55, 1),
+              transform 0.8s cubic-bezier(0.17, 0.55, 0.55, 1);
 }
 
 .reveal-visible {
@@ -104,37 +93,20 @@ p {
   transform: translateY(0);
 }
 
-/* Style de la liste avec flèches */
-ul {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    padding-top: 1rem;
+.tech-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-family: monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #a16207;
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
-.stack-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 1.4rem;
-    color: #374151;
-    font-weight: 500;
-    transition: transform 0.3s ease;
-}
-
-/* Petit effet interactif au survol */
-.stack-item:hover {
-    transform: translateX(10px);
-    color: #4f46e5;
-}
-
-/* Optionnel : animation de la flèche au survol */
-.stack-item:hover svg {
-    animation: bounceRight 0.6s infinite alternate;
-}
-
-@keyframes bounceRight {
-    from { transform: translateX(0); }
-    to { transform: translateX(5px); }
+.stack-card {
+  background: #fafafa;
 }
 </style>
